@@ -4,7 +4,8 @@
 # Claude 站点、API 与登录域名。
 +.anthropic.com
 # 云平台的专用 Claude API 端点见 https://platform.claude.com/docs/en/api/ip-addresses#cloud-platforms
-aws-external-anthropic.*.api.aws
+# 云服务的 aws.mrs 中 +.aws 已覆盖此 AWS 区域通配规则。
+# aws-external-anthropic.*.api.aws
 # 谷歌服务的 google.mrs 已通过 +.googleapis.com 覆盖该专用端点。
 # claude.googleapis.com
 +.claude.ai
@@ -85,7 +86,9 @@ usefathom.com
 # Firebase 共用推送注册端点由谷歌服务的 google.mrs 中的 +.googleapis.com 覆盖。按需启用。
 # fcmtoken.googleapis.com
 
-# hCaptcha 由云服务分组的 hcaptcha.mrs 覆盖。
+# Claude Code 登录依赖 hCaptcha，云服务的 hcaptcha.mrs 通过 +.hcaptcha.com 覆盖主域及其各级子域。
+# https://code.claude.com/docs/en/network-config#network-access
+# +.hcaptcha.com
 # Cloudflare Turnstile 共用验证端点由云服务的 cloudflare.mrs 中的 +.cloudflare.com 覆盖。固定到 AI 出口可能使其他站点的页面与验证出口不一致。
 # challenges.cloudflare.com
 
@@ -107,3 +110,7 @@ usefathom.com
 # t2.gstatic.com
 # t3.gstatic.com
 # storage.googleapis.com
+
+# Claude Code 的 npm 安装和插件安装使用此注册表，microsoft.mrs 和 github.mrs 均通过 +.npmjs.org 覆盖。
+# https://code.claude.com/docs/en/network-config#network-access
+# registry.npmjs.org

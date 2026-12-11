@@ -2,6 +2,9 @@
 # +. 匹配主域和各级子域，.ct.sendgrid.net 匹配该域名下的各级子域。
 +.ai.com
 +.openaimerge.com
+# SearchGPT 跳转至 ChatGPT 搜索。
+# https://github.com/v2fly/domain-list-community/pull/4358
++.searchgpt.com
 # 微软服务的 microsoft.mrs 中 +.azure.com 已覆盖该 Web PubSub 域名。
 # chatgpt-async-webps-prod-eastus-4.webpubsub.azure.com
 openai-api.arkoselabs.com
@@ -34,8 +37,10 @@ rum.browser-intake-datadoghq.com
 # js.stripe.com
 
 # 云服务的 intercom.mrs 中 +.intercom.io 和 +.intercomcdn.com 覆盖下列 Intercom 后缀。
-# 云服务的 sentry.mrs 中 +.sentry.io 覆盖下列两个 Sentry 端点。
+# 云服务的 sentry.mrs 中 +.sentry.io 覆盖下列 Sentry 端点。
 # +.intercom.io
 # +.intercomcdn.com
 # o207216.ingest.sentry.io
+# o207216.ingest.us.sentry.io
 # o33249.ingest.sentry.io
+# o33249.ingest.us.sentry.io
