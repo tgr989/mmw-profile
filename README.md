@@ -50,19 +50,19 @@ Mihomo 能获取主机名时，ChatGPT 网页、API 和 Codex 使用域名分流
 3. 若还需启用 ChatGPT Voice 拦截，从 `ai-fallback.yaml` 的注释示例复制 `chatgpt-voice` 定义到订阅的 `rule-providers`，去掉复制行开头的 `# ` 并保留缩进。将同文件的拦截规则按上例加入 `rules`。它依赖 `ASN.mmdb`，拒绝目标 IP 命中 Voice 官方网段或 OpenAI ASN 的 UDP 3478 和 UDP 443。TCP 443 继续按后续规则分流。 [Voice 配置示例](mmw/ruleset/ai-fallback.yaml)
 4. 合并后运行 `mihomo -t -d <客户端配置目录> -f <订阅配置.yaml>` 检查配置。刷新订阅后，可在客户端连接日志中核对 UDP 443 的命中规则和 `REJECT` 动作。
 
-截至 2026-12-11，已将 OpenAI 的七份官方 CIDR 清单分别编译为 Mihomo `ipcidr` MRS。
+截至 2026-12-18，已将 OpenAI 的七份官方 CIDR 清单分别编译为 Mihomo `ipcidr` MRS。
 
 | 官方用途 | CIDR 条目 | 文件与来源 |
 | --- | ---: | --- |
-| ChatGPT Voice 目标地址 | 871 | [MRS](mmw/ruleset/openai/ipcidr-openai-chatgpt-voice.mrs) · [明文](mmw/ruleset/openai/ipcidr-openai-chatgpt-voice.list) · [官方 JSON](https://openai.com/chatgpt-voice.json) |
+| ChatGPT Voice 目标地址 | 859 | [MRS](mmw/ruleset/openai/ipcidr-openai-chatgpt-voice.mrs) · [明文](mmw/ruleset/openai/ipcidr-openai-chatgpt-voice.list) · [官方 JSON](https://openai.com/chatgpt-voice.json) |
 | ChatGPT 集成出站 | 400 | [MRS](mmw/ruleset/openai/ipcidr-openai-chatgpt-connectors.mrs) · [明文](mmw/ruleset/openai/ipcidr-openai-chatgpt-connectors.list) · [官方 JSON](https://openai.com/chatgpt-connectors.json) |
-| ChatGPT Agents 和 Codex Cloud 出站 | 2,988 | [MRS](mmw/ruleset/openai/ipcidr-openai-chatgpt-agents.mrs) · [明文](mmw/ruleset/openai/ipcidr-openai-chatgpt-agents.list) · [官方 JSON](https://openai.com/chatgpt-agents.json) |
+| ChatGPT Agents 和 Codex Cloud 出站 | 3,349 | [MRS](mmw/ruleset/openai/ipcidr-openai-chatgpt-agents.mrs) · [明文](mmw/ruleset/openai/ipcidr-openai-chatgpt-agents.list) · [官方 JSON](https://openai.com/chatgpt-agents.json) |
 | ChatGPT-User | 364 | [MRS](mmw/ruleset/openai/ipcidr-openai-chatgpt-user.mrs) · [明文](mmw/ruleset/openai/ipcidr-openai-chatgpt-user.list) · [官方 JSON](https://openai.com/chatgpt-user.json) |
 | OAI-SearchBot | 39 | [MRS](mmw/ruleset/openai/ipcidr-openai-searchbot.mrs) · [明文](mmw/ruleset/openai/ipcidr-openai-searchbot.list) · [官方 JSON](https://openai.com/searchbot.json) |
 | GPTBot | 18 | [MRS](mmw/ruleset/openai/ipcidr-openai-gptbot.mrs) · [明文](mmw/ruleset/openai/ipcidr-openai-gptbot.list) · [官方 JSON](https://openai.com/gptbot.json) |
 | OAI-AdsBot | 2 | [MRS](mmw/ruleset/openai/ipcidr-openai-adsbot.mrs) · [明文](mmw/ruleset/openai/ipcidr-openai-adsbot.list) · [官方 JSON](https://openai.com/adsbot.json) |
 
-截至 2026-12-11，七份服务清单均只包含 IPv4。汇总库包含七份清单合并后的 3,580 条 IPv4 CIDR，以及 ARIN 分配给 OpenAI OpCo, LLC 的 IPv6 网段 `2604:f20::/28`。 [汇总 MRS](mmw/ruleset/openai/ipcidr-openai.mrs) · [汇总明文清单](mmw/ruleset/openai/ipcidr-openai.list) · [ARIN IPv6 登记](https://rdap.arin.net/registry/ip/2604:f20::/28)
+截至 2026-12-18，七份服务清单合并后有 3,709 条 IPv4 CIDR。OpenAI 在 `48.100.0.0/15` 内实际公告的子网合并为 5 条 CIDR。加上 GTT 转分配的 `64.205.229.0/24` 和 ARIN 分配的 `2604:f20::/28`，汇总库共收录 3,715 条 IPv4 和 1 条 IPv6 CIDR。 [汇总 MRS](mmw/ruleset/openai/ipcidr-openai.mrs) · [汇总明文清单](mmw/ruleset/openai/ipcidr-openai.list) · [OpenAI 地址登记](https://rdap.arin.net/registry/entity/OOL-15) · [路由公告](https://stat.ripe.net/data/routing-status/data.json?resource=48.100.0.0/15)
 
 AI 分组通过 `category-ai-!cn` 识别 Meta AI 流量。Meta / Muse / Llama 的补充域名由 `meta-domain` 挂载在 `Meta 服务` 中（含原 SeedNet 补充的 `+.instagr.am`），IP 层直接由上游 `meta-ip`（`geoip/facebook.mrs`）覆盖。 [补充域名 MRS](mmw/ruleset/meta/domain-meta.mrs) · [域名清单](mmw/ruleset/meta/domain-meta.list)
 
@@ -94,9 +94,9 @@ AI 分组通过 `category-ai-!cn` 识别 Meta AI 流量。Meta / Muse / Llama �
 
 新增域名或网段前，先核对同一预设启用的单服务或单品牌 MRS，包括域名后缀和 CIDR 包含关系。完整覆盖的候选按注释保留，并注明提供方及匹配规则。
 
-`claude-domain` 收录 9 条精确域名和 36 条域名后缀。AWS 区域通配规则由云服务的 `aws.mrs` 中的 `+.aws` 覆盖，明文清单保留注释。更新时编辑明文清单，再运行 `mihomo convert-ruleset domain text mmw/ruleset/claude/domain-claude.list mmw/ruleset/claude/domain-claude.mrs`。 [MRS](mmw/ruleset/claude/domain-claude.mrs) · [明文清单](mmw/ruleset/claude/domain-claude.list)
+`claude-domain` 收录 11 条精确域名和 36 条域名后缀。AWS 区域通配规则由云服务的 `aws.mrs` 中的 `+.aws` 覆盖，明文清单保留注释。更新时编辑明文清单，再运行 `mihomo convert-ruleset domain text mmw/ruleset/claude/domain-claude.list mmw/ruleset/claude/domain-claude.mrs`。 [MRS](mmw/ruleset/claude/domain-claude.mrs) · [明文清单](mmw/ruleset/claude/domain-claude.list)
 
-`claude-ip` 收录 19 条 CIDR，涵盖 Anthropic 登记网段、运营商转分配、BGP 公告及 Claude 官方 API 地址。更新地址时编辑明文清单，再运行 `mihomo convert-ruleset ipcidr text mmw/ruleset/claude/ipcidr-claude.list mmw/ruleset/claude/ipcidr-claude.mrs`。 Claude 爬虫及托管浏览器的 Google Cloud 地址由谷歌服务的 `google-ip` 覆盖，明文清单保留地址及覆盖前缀。可选 UDP 443 拦截示例中的 `RULE-SET,claude-ip` 使用去重后的网段范围。 [MRS](mmw/ruleset/claude/ipcidr-claude.mrs) · [明文清单](mmw/ruleset/claude/ipcidr-claude.list)
+`claude-ip` 收录 20 条 CIDR，涵盖 Anthropic 登记网段、运营商转分配、BGP 公告及 Claude 官方 API 地址。更新地址时编辑明文清单，再运行 `mihomo convert-ruleset ipcidr text mmw/ruleset/claude/ipcidr-claude.list mmw/ruleset/claude/ipcidr-claude.mrs`。 Claude 爬虫及托管浏览器的 Google Cloud 地址由谷歌服务的 `google-ip` 覆盖，明文清单保留地址及覆盖前缀。可选 UDP 443 拦截示例中的 `RULE-SET,claude-ip` 使用去重后的网段范围。 [MRS](mmw/ruleset/claude/ipcidr-claude.mrs) · [明文清单](mmw/ruleset/claude/ipcidr-claude.list)
 
 Cloudflare CDN 域名由云服务的 `cloudflare` 覆盖。`claude-domain` 显式收录 Statsig 和 Segment 域名，广告拦截未启用时 Segment 流量可由 AI 服务匹配。Google Cloud 的 Claude API 域名由谷歌服务的 `google.mrs` 覆盖，已知 Sentry 和 Intercom 端点由云服务的对应规则覆盖。相关候选在明文清单中保留为注释。`ai-fallback.yaml` 保留关键词兜底，更早命中广告拦截的连接由广告分组处理。
 

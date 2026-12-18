@@ -1,7 +1,13 @@
 # OpenAI、ChatGPT 与 Codex 的补充域名。
-# +. 匹配主域和各级子域，.ct.sendgrid.net 匹配该域名下的各级子域。
+# +. 匹配主域和各级子域，前导 . 只匹配各级子域。
 +.ai.com
 +.openaimerge.com
+# OpenAI Foundation 官网。
+# https://openai.com/our-structure/
++.openaifoundation.org
+# ChatGPT 应用组件使用按 MCP 服务器地址生成的子域名。
+# https://developers.openai.com/plugins/guides/widget-origin-migration
+.web-sandbox.oaiusercontent.com
 # SearchGPT 跳转至 ChatGPT 搜索。
 # https://github.com/v2fly/domain-list-community/pull/4358
 +.searchgpt.com

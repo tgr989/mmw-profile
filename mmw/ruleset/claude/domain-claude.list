@@ -23,6 +23,11 @@
 +.claudepages.dev
 +.claudestudio.com
 
+# Claude Academy 旧课程链接和 Anthropic 合作伙伴培训站点。
+# https://academy.claude.com/help/faq
+anthropic.skilljar.com
+anthropic-partners.skilljar.com
+
 # 用户内容、Artifacts、Claude in Chrome 和 MCP 文档及连接器。
 +.claudeusercontent.com
 +.claudemcpclient.com
@@ -31,6 +36,20 @@
 +.modelcontextprotocol.io
 +.modelcontextprotocol.net
 +.modelcontextprotocol.org
+
+# Artifacts 加载的字体和脚本。
+# https://code.claude.com/docs/en/network-config#third-party-hosts-for-artifact-fonts-and-libraries
+# 谷歌服务的 google.mrs 分别通过 +.googleapis.com 和 +.gstatic.com 覆盖字体端点。
+# fonts.googleapis.com
+# fonts.gstatic.com
+# 云服务的 cloudflare.mrs 通过 +.cloudflare.com 覆盖 cdnjs。
+# cdnjs.cloudflare.com
+# 以下公共 CDN 也为其他网站提供脚本。只在需要让这些请求共用 AI 出口时启用。
+# cdn.jsdelivr.net
+# cdn.tailwindcss.com
+# code.jquery.com
+# unpkg.com
+# cdn.plot.ly
 
 # 外部 CDN、认证与内容站点。
 servd-anthropic-website.b-cdn.net
@@ -114,3 +133,9 @@ usefathom.com
 # Claude Code 的 npm 安装和插件安装使用此注册表，microsoft.mrs 和 github.mrs 均通过 +.npmjs.org 覆盖。
 # https://code.claude.com/docs/en/network-config#network-access
 # registry.npmjs.org
+# 插件和更新日志使用 GitHub，云服务的 github.mrs 通过 +.github.com 和 +.githubusercontent.com 覆盖。
+# github.com
+# api.github.com
+# raw.githubusercontent.com
+# Homebrew 安装的 Claude Code 从此处检查版本。启用后其他软件包的版本查询也会走 AI 出口。
+# formulae.brew.sh
